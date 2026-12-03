@@ -41,46 +41,46 @@ fi
 pass "Valid JSON syntax"
 
 # Check required fields
-REQUIRED_FIELDS=("$schema" "permission" "provider")
+REQUIRED_FIELDS=('$schema' "permission" "provider")
 for field in "${REQUIRED_FIELDS[@]}"; do
-  if ! jq -e ".$field" "$CONFIG_FILE" >/dev/null 2>&1; then
+  if ! jq -e ".[\"$field\"]" "$CONFIG_FILE" >/dev/null 2>&1; then
     fail "Missing required field: $field"
   fi
   pass "Required field '$field' present"
 done
 
-# Check provider.hessian
-if ! jq -e ".provider.hessian" "$CONFIG_FILE" >/dev/null 2>&1; then
-  fail "Missing provider.hessian configuration"
+# Check provider.hip
+if ! jq -e ".provider.hip" "$CONFIG_FILE" >/dev/null 2>&1; then
+  fail "Missing provider.hip configuration"
 fi
-pass "Hessian.AI provider configured"
+pass "Hessian AI Platform (HIP) provider configured"
 
-# Check hessian provider fields
-HESSIAN_FIELDS=("npm" "name" "options" "models")
-for field in "${HESSIAN_FIELDS[@]}"; do
-  if ! jq -e ".provider.hessian.$field" "$CONFIG_FILE" >/dev/null 2>&1; then
-    warn "Missing hessian.$field field"
+# Check hip provider fields
+HIP_FIELDS=("npm" "name" "options" "models")
+for field in "${HIP_FIELDS[@]}"; do
+  if ! jq -e ".provider.hip.$field" "$CONFIG_FILE" >/dev/null 2>&1; then
+    warn "Missing hip.$field field"
   else
-    pass "Hessian field '$field' present"
+    pass "HIP field '$field' present"
   fi
 done
 
 # Check options
-if ! jq -e ".provider.hessian.options.baseURL" "$CONFIG_FILE" >/dev/null 2>&1; then
+if ! jq -e ".provider.hip.options.baseURL" "$CONFIG_FILE" >/dev/null 2>&1; then
   warn "Missing baseURL in options"
 else
-  BASE_URL=$(jq -r ".provider.hessian.options.baseURL" "$CONFIG_FILE")
+  BASE_URL=$(jq -r ".provider.hip.options.baseURL" "$CONFIG_FILE")
   pass "Base URL: $BASE_URL"
 fi
 
-if ! jq -e ".provider.hessian.options.apiKey" "$CONFIG_FILE" >/dev/null 2>&1; then
+if ! jq -e ".provider.hip.options.apiKey" "$CONFIG_FILE" >/dev/null 2>&1; then
   warn "Missing apiKey in options"
 else
   pass "API Key configuration present"
 fi
 
 # Check models
-MODEL_COUNT=$(jq ".provider.hessian.models | length" "$CONFIG_FILE" 2>/dev/null || echo "0")
+MODEL_COUNT=$(jq ".provider.hip.models | length" "$CONFIG_FILE" 2>/dev/null || echo "0")
 if [[ "$MODEL_COUNT" -eq 0 ]]; then
   warn "No models configured"
 else
@@ -88,7 +88,7 @@ else
 fi
 
 # Check if TUD models are present
-TUD_COUNT=$(jq ".provider.hessian.models | keys[] | startswith(\"tud/\") | length" "$CONFIG_FILE" 2>/dev/null || echo "0")
+TUD_COUNT=$(jq '[.provider.hip.models | keys[] | select(startswith("tud/"))] | length' "$CONFIG_FILE" 2>/dev/null || echo "0")
 if [[ "$TUD_COUNT" -gt 0 ]]; then
   pass "$TUD_COUNT TUD models configured"
 else

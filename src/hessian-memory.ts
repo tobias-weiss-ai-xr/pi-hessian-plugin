@@ -314,10 +314,10 @@ export async function checkForNewModels(apiKey?: string): Promise<ModelDiff> {
     // No cache yet — first run
   }
 
-  const key = apiKey || process.env.HESSIAN_API_KEY || "";
+  const key = apiKey || process.env.HIP_API_KEY || process.env.HESSIAN_API_KEY || "";
   if (!key) return { added: [], removed: [] };
 
-  const url = (process.env.HESSIAN_API_URL || "https://api.hessian.ai/v1").replace(/\/$/, "") + "/models";
+  const url = (process.env.HIP_API_URL || process.env.HESSIAN_API_URL || "https://hip-gw.hessian.ai/v1").replace(/\/$/, "") + "/models";
 
   let freshIds: string[] = [];
   try {

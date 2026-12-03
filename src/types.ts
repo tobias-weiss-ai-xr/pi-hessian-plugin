@@ -21,7 +21,7 @@ export interface HessianPluginConfig {
   $schema: string;
   permission: Record<string, "allow" | "ask" | "deny">;
   provider: {
-    hessian: {
+    hip: {
       npm: string;
       name: string;
       options: {

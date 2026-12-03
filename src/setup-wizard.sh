@@ -48,11 +48,11 @@ setup_wizard() {
 
   # Step 1: API Key
   while [[ -z "${API_KEY:-}" ]]; do
-    log_question "Enter your Hessian.AI API key (or press Enter to set later):"
+    log_question "Enter your Hessian AI Platform (HIP) API key (or press Enter to set later):"
     read -r -s API_KEY
     echo ""
     if [[ -z "$API_KEY" ]]; then
-      log_info "You can set the API key later via HESSIAN_API_KEY environment variable."
+      log_info "You can set the API key later via HIP_API_KEY environment variable."
       API_KEY_PROMPT="not_set"
       break
     fi
@@ -79,16 +79,16 @@ setup_wizard() {
   log_info "Selected profile: $PROFILE"
 
   # Step 3: API URL
-  log_question "Enter Hessian.AI API URL [https://api.hessian.ai/v1]:"
+  log_question "Enter Hessian AI Platform (HIP) API URL [https://hip-gw.hessian.ai/v1]:"
   read -r API_URL
-  API_URL="${API_URL:-https://api.hessian.ai/v1}"
+  API_URL="${API_URL:-https://hip-gw.hessian.ai/v1}"
   log_info "API URL: $API_URL"
 
   # Step 4: Generate configuration
   log_info "Generating configuration..."
   
   if [[ "$API_KEY_PROMPT" == "set" ]]; then
-    export HESSIAN_API_KEY="$API_KEY"
+    export HIP_API_KEY="$API_KEY"
   fi
   export HESSIAN_PROFILE="$PROFILE"
   export HESSIAN_API_URL="$API_URL"
@@ -118,8 +118,8 @@ setup_wizard() {
   log_info ""
   log_info "Next Steps:"
   log_info "  1. Add to pi.json: \"plugin\": [\"hessian\"]"
-  log_info "  2. Set model: \"model\": \"hessian/tud/qwen3.6-35b-a3b\""
-  log_info "  3. Start pi with: HESSIAN_API_KEY=your_key pi"
+  log_info "  2. Set model: \"model\": \"hip/qwen3.8-27b\""
+  log_info "  3. Start pi with: HIP_API_KEY=your_key pi"
   log_info ""
 
   echo_success

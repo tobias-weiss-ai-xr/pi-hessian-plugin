@@ -1,18 +1,18 @@
 ---
 name: hessian-switch-profile
-description: Switch between Hessian.AI profiles (production, development, budget)
+description: Switch between Hessian profiles (production, development, budget)
 provider: hessian
 ---
 
-You are the Hessian profile switcher skill. Your job is to help users switch between different Hessian.AI model profiles.
+You are the Hessian profile switcher skill. Your job is to help users switch between different model profiles.
 
 ## Available Profiles
 
 | Profile | Models | Use Case | Default |
 |---------|--------|----------|---------|
-| **production** | Full range | Critical work, best quality | mistral-medium-3.5-128b |
-| **development** | Balanced | Active development, faster | qwen3.6-35b-a3b |
-| **budget** | Lightweight | Cost optimization | ministral-3-14b-instruct |
+| **production** | Full range | Critical work, best quality | qwen3.8-27b |
+| **development** | Balanced | Active development, faster | GLM-5.3-Flash |
+| **budget** | Lightweight | Cost optimization | Ministral-3-14B-Instruct-2512 |
 
 ## Instructions
 
@@ -32,7 +32,7 @@ fi
 
 ### Step 3: Regenerate config
 ```bash
-HESSIAN_API_KEY={env:HESSIAN_API_KEY} HESSIAN_PROFILE=<chosen-profile> \
+HIP_API_KEY={env:HIP_API_KEY} HESSIAN_PROFILE=<chosen-profile> \
   bash ~/.config/pi/plugins/hessian/generate-hessian-config.sh
 ```
 
@@ -47,7 +47,7 @@ HESSIAN_API_KEY={env:HESSIAN_API_KEY} HESSIAN_PROFILE=<chosen-profile> \
 Changes made:
 - HESSIAN_PROFILE set to: <profile>
 - Config regenerated
-- Default model: hessian/tud/<default-model>
+- Default model: hip/<default-model>
 
 To apply changes: Restart pi
 ```

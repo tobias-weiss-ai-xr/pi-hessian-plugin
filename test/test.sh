@@ -92,6 +92,22 @@ test_documentation() {
     grep -q "Installation" README.md && pass "README.md has Installation" || fail "README.md missing Installation"
 }
 
+test_unit_tests() {
+    echo_header "Node Unit Tests"
+    cd "$PROJECT_DIR"
+    if command -v node >/dev/null 2>&1 && [ -d node_modules ]; then
+        local out; out=$(node --test test/unit/*.test.mjs 2>&1)
+        local fails; fails=$(echo "$out" | awk '/^# fail/ {print $3}')
+        if [ "${fails:-0}" = "0" ]; then
+            pass "All node unit tests passed"
+        else
+            fail "Node unit tests failed ($fails failing)"
+        fi
+    else
+        skip "Node/node_modules not available, skipping unit tests"
+    fi
+}
+
 main() {
     echo ""
     echo "╔═══════════════════════════════════════════════════════════╗"
@@ -105,6 +121,7 @@ main() {
     test_permissions
     test_package_json
     test_documentation
+    test_unit_tests
     echo ""
     echo "╔═══════════════════════════════════════════════════════════╗"
     printf "║  Passed: %-3d  Failed: %-3d  Skipped: %-3d          ║\n" $PASS $FAIL $SKIP

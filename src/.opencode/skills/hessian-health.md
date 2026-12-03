@@ -1,11 +1,11 @@
 ---
 name: hessian-health
-description: Check the health status of the Hessian.AI API and plugin
+description: Check the health status of the Hessian AI Platform (HIP) API and plugin
 provider: hessian
 ---
 
 You are the Hessian health check skill. Your job is to verify that:
-1. The Hessian.AI API is accessible
+1. The Hessian AI Platform (HIP) API is accessible
 2. The API key is valid
 3. The plugin is properly configured
 
@@ -14,8 +14,8 @@ You are the Hessian health check skill. Your job is to verify that:
 1. **API Connectivity Test**:
    ```bash
    curl -s -o /dev/null -w "%{http_code}" \
-     "https://api.hessian.ai/v1/models" \
-     -H "Authorization: Bearer {env:HESSIAN_API_KEY}"
+     "https://hip-gw.hessian.ai/v1/models" \
+     -H "Authorization: Bearer {env:HIP_API_KEY}"
    ```
 
 2. **Plugin Installation Check**:
@@ -43,8 +43,8 @@ You are the Hessian health check skill. Your job is to verify that:
 
 ## Troubleshooting
 
-- API unreachable: Check network, firewall, or Hessian.AI server status
-- Invalid key: Verify HESSIAN_API_KEY value
+- API unreachable: Check network, firewall, or Hessian AI Platform server status
+- Invalid key: Verify HIP_API_KEY value
 - Plugin missing: Re-run the install script
 - Config missing: Run generate-hessian-config.sh
 - Not registered: Add "hessian" to plugin array in pi.json

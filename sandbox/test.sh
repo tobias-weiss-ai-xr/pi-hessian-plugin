@@ -102,20 +102,20 @@ if node -e "
       'glob': 'allow', 'lsp': 'allow', 'skill': 'allow', 'task': 'allow',
       'webfetch': 'allow', 'websearch': 'allow', 'question': 'allow'
     },
-    'model': 'hessian/tud/qwen3.6-35b-a3b',
+    'model': 'hip/qwen3.8-27b',
     'provider': {
-      'hessian': {
+      'hip': {
         'npm': '@ai-sdk/openai-compatible',
-        'name': 'Hessian.AI',
+        'name': 'Hessian AI Platform (HIP)',
         'options': {
-          'baseURL': 'https://api.hessian.ai/v1',
-          'apiKey': '{env:HESSIAN_API_KEY}'
+          'baseURL': 'https://hip-gw.hessian.ai/v1',
+          'apiKey': '{env:HIP_API_KEY}'
         },
         'models': {
-          'tud/qwen3.6-35b-a3b': {
-            'name': 'Qwen 3.6 35B-A3B',
-            'category': 'tud',
-            'limit': { 'context': 16384, 'output': 2048 },
+          'qwen3.8-27b': {
+            'name': 'Qwen 3.8 27B',
+            'category': 'qwen',
+            'limit': { 'context': 1048576, 'output': 32768 },
             'metadata': { 'estimated_latency': 'moderate' },
             'can_reason': true
           }

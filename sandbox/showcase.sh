@@ -51,11 +51,11 @@ ${CYAN}  -h, --help${NC}          Show this help message
 Examples:
   $0 ascii
   $0 story
-  HESSIAN_API_KEY=your_key $0 custom \"Write a poem about coding\"
-  $0 -m tud/qwen3.6-35b-a3b story
+  HIP_API_KEY=your_key $0 custom \"Write a poem about coding\"
+  $0 -m qwen3.8-27b story
 
 Note:
-  - With HESSIAN_API_KEY set, pi will use real Hessian.AI models
+  - With HIP_API_KEY set, pi will use real Hessian AI Platform (HIP) models
   - Without API key, built-in content is used for some commands
 "
 
@@ -129,7 +129,7 @@ check_pi_available() {
 }
 
 check_api_key() {
-  [[ -n "${HESSIAN_API_KEY:-}" ]]
+  [[ -n "${HIP_API_KEY:-}" || -n "${HESSIAN_API_KEY:-}" ]]
 }
 
 use_pi_with_model() {
@@ -285,8 +285,8 @@ generate_custom() {
     exit 1
   fi
   
-  echo -e "${RED}[ERROR]${NC} Custom prompt requires HESSIAN_API_KEY and pi"
-  echo -e "${RED}[ERROR]${NC} Set HESSIAN_API_KEY environment variable"
+  echo -e "${RED}[ERROR]${NC} Custom prompt requires HIP_API_KEY and pi"
+  echo -e "${RED}[ERROR]${NC} Set HIP_API_KEY environment variable"
   exit 1
 }
 

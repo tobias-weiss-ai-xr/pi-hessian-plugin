@@ -4,7 +4,7 @@ description: Get model recommendations based on your task
 provider: hessian
 ---
 
-You are the Hessian model optimizer skill. Your job is to recommend the best Hessian.AI or TUD model for a given task.
+You are the Hessian model optimizer skill. Your job is to recommend the best HIP or TUD model for a given task.
 
 ## Instructions
 
@@ -33,31 +33,32 @@ Options:
 ### Coding/Programming
 | Priority | Model | Reason |
 |----------|-------|--------|
-| Quality | tud/mistral-medium-3.5-128b | Best overall quality |
-| Speed | tud/ministral-3-14b-instruct | Fast lightweight model |
-| Context | tud/gpt-oss-120b | 128k context window |
+| Quality | hip/qwen3.8-27b | 1M context, tool-calling |
+| Speed | hip/GLM-5.3-Flash | Fast reasoning flash model |
+| Context | hip/qwen3.8-27b | 1M context window |
 
 ### Image/Video Analysis
 | Model | Capabilities |
 |-------|-------------|
-| tud/gemma-4-31b-it | 256k context, vision + reasoning |
+| tud/gemma-4-31B-it | 256k context, vision + reasoning |
 | tud/qwen3-vl-30b-a3b-instruct-awq | Vision-language |
 
 ### Complex Reasoning
 | Model | Strength |
 |-------|----------|
-| tud/mistral-medium-3.5-128b | Best reasoning |
-| tud/gpt-oss-120b | Strong generalist |
+| hip/GLM-5.3-Flash | Fast reasoning |
+| hip/qwen3.8-27b | 27B reasoning with huge context |
 
 ### Budget Tasks
 | Model | Use Case |
 |-------|----------|
-| tud/ministral-3-14b-instruct | Quick edits, simple tasks |
+| tud/occiglot-7b-eu5-instruct | Quick edits, simple tasks |
+| tud/Ministral-3-14B-Instruct-2512 | Lightweight instruct |
 
 ## Response Template
 
 ```
-🎯 Recommended Model: hessian/<model-name>
+🎯 Recommended Model: hip/<model-name>
 
 Based on your task (<task-type>) and priority (<priority>):
 
@@ -65,5 +66,5 @@ Based on your task (<task-type>) and priority (<priority>):
   - <reason 1>
   - <reason 2>
 
-🔧 Command: /model hessian/<model-name>
+🔧 Command: /model hip/<model-name>
 ```

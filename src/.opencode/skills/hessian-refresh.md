@@ -1,16 +1,16 @@
 ---
 name: hessian-refresh
-description: Force refresh the Hessian.AI model list from the API
+description: Force refresh the Hessian AI Platform model list from the API
 provider: hessian
 ---
 
-You are the Hessian model refresh skill. Your job is to force a fresh fetch of the Hessian.AI model list, bypassing any cached data.
+You are the Hessian model refresh skill. Your job is to force a fresh fetch of the HIP model list, bypassing any cached data.
 
 ## Instructions
 
 1. Call the `bash` tool to execute:
    ```
-   HESSIAN_API_KEY={env:HESSIAN_API_KEY} bash ~/.config/pi/plugins/hessian/generate-hessian-config.sh
+   HIP_API_KEY={env:HIP_API_KEY} bash ~/.config/pi/plugins/hessian/generate-hessian-config.sh
    ```
 
 2. Wait for the command to complete
@@ -23,7 +23,7 @@ You are the Hessian model refresh skill. Your job is to force a fresh fetch of t
 ## Response Template
 
 ```
-Hessian.AI model list refreshed successfully.
+HIP model list refreshed successfully.
 - **Models**: X models loaded
 - **Source**: Fresh from API (cache bypassed)
 - **Status**: ✓ Complete
@@ -31,9 +31,9 @@ Hessian.AI model list refreshed successfully.
 
 If there's an error:
 ```
-Failed to refresh Hessian.AI models: [error message]
+Failed to refresh HIP models: [error message]
 ```
 
 ## Requirements
-- HESSIAN_API_KEY must be set in environment
+- HIP_API_KEY must be set in environment
 - Plugin must be installed at ~/.config/pi/plugins/hessian/

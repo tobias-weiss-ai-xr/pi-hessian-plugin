@@ -2,7 +2,6 @@
 // Hessian.AI Plugin for pi coding agent
 // Drop this file into ~/.config/pi/plugins/hessian.ts
 // and add "hessian" to your pi config plugins array
-
 import path from "node:path";
 import os from "node:os";
 import fs from "node:fs/promises";
@@ -16,18 +15,20 @@ const PLUGIN_DIR = path.join(os.homedir(), ".config", "pi", "plugins", "hessian"
 const PLUGIN_CONFIG = path.join(PLUGIN_DIR, "pi-hessian.json");
 
 // API configuration
-const DEFAULT_ENDPOINT = process.env.HESSIAN_API_URL || "https://api.hessian.ai/v1";
-const HESSIAN_API_KEY = process.env.HESSIAN_API_KEY || process.env.PI_HESSIAN_API_KEY;
+const DEFAULT_ENDPOINT = process.env.HESSIAN_API_URL || "https://hip-gw.hessian.ai/v1";
+const HESSIAN_API_KEY = process.env.HIP_API_KEY || process.env.HESSIAN_API_KEY || process.env.PI_HESSIAN_API_KEY;
 
 // TUD models (part of Hessian.AI)
+// Exact-case ids, verified live 2026-12-03 against the TUD /v1/models catalog.
 const TUD_MODELS: readonly string[] = [
-  "tud/glm-5.2-awq",
-  "tud/gpt-oss-120b",
-  "tud/gemma-4-31b-it",
-  "tud/mistral-medium-3.5-128b",
-  "tud/qwen3.6-35b-a3b",
-  "tud/ministral-3-14b-instruct",
-  "tud/qwen3-vl-30b-a3b",
+  "tud/GLM-5.2-AWQ-INT4",
+  "tud/gemma-4-31B-it",
+  "tud/Mistral-Medium-3.5-128B",
+  "tud/Qwen3.8-27B",
+  "tud/Ministral-3-14B-Instruct-2512",
+  "tud/qwen3-vl-30b-a3b-instruct-awq",
+  "tud/occiglot-7b-eu5-instruct",
+  "tud/leo-hessianai-13b-chat",
 ] as const;
 
 // Default permissions for Hessian plugin
@@ -97,14 +98,11 @@ export function categorizeModel(modelId: string): string {
 
 export function canReason(modelId: string): boolean {
   const reasoningModels = [
-    "gpt-oss-120b", "glm-5.2-awq", "mistral-medium-3.5-128b",
-    "qwen3.6-35b-a3b", "ministral-3-14b-instruct", "qwen3-vl-30b-a3b",
+    "glm-5.2-awq-int4", "glm-5.3-flash", "mistral-medium-3.5-128b",
+    "qwen3.8-27b", "ministral-3-14b-instruct", "qwen3-vl-30b-a3b",
   ];
   const lowercaseId = modelId.toLowerCase();
-  return reasoningModels.some((m) => lowercaseId.includes(m)) ||
-         lowercaseId.includes("80b") ||
-         lowercaseId.includes("70b") ||
-         lowercaseId.includes("mixtral");
+  return reasoningModels.some((m) => lowercaseId.includes(m));
 }
 
 export function supportsAttachment(modelId: string): boolean {
@@ -143,23 +141,24 @@ export function getOutputWindow(modelId: string): number {
 export function getModelDescription(modelId: string): string {
   const descriptions: Record<string, string> = {
     // TUD models
-    "tud/glm-5.2-awq": "GLM 5.2 AWQ INT4 - Advanced reasoning model",
-    "tud/gpt-oss-120b": "GPT-OSS 120B - Open-source GPT model",
-    "tud/gemma-4-31b-it": "Gemma 4 31B - Google's latest open model",
-    "tud/mistral-medium-3.5-128b": "Mistral Medium 3.5 128B - Strong generalist",
-    "tud/qwen3.6-35b-a3b": "Qwen 3.6 35B-A3B - Agentic coding model",
-    "tud/ministral-3-14b-instruct": "Ministral 3 14B - Efficient instruct model",
-    "tud/qwen3-vl-30b-a3b": "Qwen 3-VL 30B-A3B - Multimodal vision model",
+    "tud/GLM-5.2-AWQ-INT4": "GLM 5.2 AWQ INT4 - Advanced reasoning model",
+    "tud/gemma-4-31B-it": "Gemma 4 31B - Google's latest open model",
+    "tud/Mistral-Medium-3.5-128B": "Mistral Medium 3.5 128B - Strong generalist",
+    "tud/Qwen3.8-27B": "Qwen 3.8 27B - Agentic coding model",
+    "tud/Ministral-3-14B-Instruct-2512": "Ministral 3 14B - Efficient instruct model",
+    "tud/qwen3-vl-30b-a3b-instruct-awq": "Qwen 3-VL 30B-A3B - Multimodal vision model",
+    "tud/occiglot-7b-eu5-instruct": "Occiglot 7B EU5 - European multilingual model",
+    "tud/leo-hessianai-13b-chat": "LEO HessianAI 13B - German-English chat model",
 
-    // Standard Hessian.AI models
-    "mistral-7b": "Mistral 7B - Fast general purpose",
-    "mixtral-8x7b": "Mixtral 8x7B - Sparse MoE model",
-    "mistral-80b": "Mistral 80B - High-capability model",
-    "llama-3-8b": "Llama 3 8B Instruct - Meta's instruct model",
-    "llama-3-70b": "Llama 3 70B Instruct - High-capacity Meta model",
-    "qwen-7b": "Qwen 7B Chat - Aloha's chat model",
-    "qwen-14b": "Qwen 14B Chat - Higher-capacity Qwen",
-    "gemma-7b": "Gemma 7B IT - Google's Gemma model",
+    // Hessian AI Platform (HIP) models
+    "qwen3.8-27b": "Qwen 3.8 27B - 1M context reasoning model",
+    "GLM-5.3-Flash": "GLM 5.3 Flash - Fast reasoning model",
+    "Kolibri-1": "Kolibri-1 - Aleph Alpha 1M-context model",
+    "gemma-4-31B-it": "Gemma 4 31B - Google's open model",
+    "Mistral-Medium-3.5-128B": "Mistral Medium 3.5 128B - Strong generalist",
+    "Ministral-3-14B-Instruct-2512": "Ministral 3 14B - Efficient instruct model",
+    "occiglot-7b-eu5-instruct": "Occiglot 7B EU5 - European multilingual model",
+    "leo-hessianai-13b-chat": "LEO HessianAI 13B - German-English chat model",
   };
 
   return descriptions[modelId] || modelId;
@@ -189,15 +188,16 @@ export function getModelMetadata(modelId: string): Record<string, any> {
 // ---------------------------------------------------------------------------
 
 export const ALIASES: Record<string, string> = {
-  "best-for-coding": "tud/qwen3.6-35b-a3b",
-  "best-for-reasoning": "tud/mistral-medium-3.5-128b",
-  "best-for-agentic": "tud/qwen3.6-35b-a3b",
-  "best-quality": "tud/mistral-medium-3.5-128b",
-  fastest: "tud/ministral-3-14b-instruct",
-  budget: "tud/ministral-3-14b-instruct",
-  "best-for-vision": "tud/qwen3-vl-30b-a3b",
-  "tud": "tud/mistral-medium-3.5-128b",
-  "hessian": "tud/mistral-medium-3.5-128b",
+  "best-for-coding": "tud/Qwen3.8-27B",
+  "best-for-reasoning": "tud/Mistral-Medium-3.5-128B",
+  "best-for-agentic": "tud/Qwen3.8-27B",
+  "best-quality": "tud/Mistral-Medium-3.5-128B",
+  fastest: "tud/Ministral-3-14B-Instruct-2512",
+  budget: "tud/occiglot-7b-eu5-instruct",
+  "best-for-vision": "tud/qwen3-vl-30b-a3b-instruct-awq",
+  "tud": "tud/Mistral-Medium-3.5-128B",
+  "hip": "hip/GLM-5.3-Flash",
+  "hessian": "tud/Mistral-Medium-3.5-128B",
 };
 
 // ---------------------------------------------------------------------------
@@ -207,14 +207,14 @@ export const ALIASES: Record<string, string> = {
 export function getProfileDefaultModel(profile: string): string {
   switch (profile) {
     case "production":
-      return "tud/mistral-medium-3.5-128b";
+      return "tud/Mistral-Medium-3.5-128B";
     case "development":
     case "dev":
-      return "tud/qwen3.6-35b-a3b";
+      return "tud/Qwen3.8-27B";
     case "budget":
-      return "tud/ministral-3-14b-instruct";
+      return "tud/occiglot-7b-eu5-instruct";
     default:
-      return "tud/mistral-medium-3.5-128b";
+      return "tud/Mistral-Medium-3.5-128B";
   }
 }
 
@@ -227,24 +227,18 @@ export function includeInProfile(modelId: string, profile: string): boolean {
     case "dev":
       // Mid-sized and smaller models for faster iteration
       return [
-        "tud/qwen3.6-35b-a3b",
-        "tud/gpt-oss-120b",
-        "tud/gemma-4-31b-it",
-        "tud/ministral-3-14b-instruct",
-        "tud/qwen3-vl-30b-a3b",
-        "mistral-7b",
-        "mixtral-8x7b",
-        "llama-3-8b",
-        "qwen-7b",
-        "gemma-7b",
+        "tud/Qwen3.8-27B",
+        "tud/gemma-4-31B-it",
+        "tud/Ministral-3-14B-Instruct-2512",
+        "tud/qwen3-vl-30b-a3b-instruct-awq",
+        "tud/occiglot-7b-eu5-instruct",
+        "tud/leo-hessianai-13b-chat",
       ].includes(modelId) || TUD_MODELS.includes(modelId);
     case "budget":
       return [
-        "tud/ministral-3-14b-instruct",
-        "tud/glm-5.2-awq",
-        "mistral-7b",
-        "qwen-7b",
-        "gemma-7b",
+        "tud/occiglot-7b-eu5-instruct",
+        "tud/leo-hessianai-13b-chat",
+        "tud/Ministral-3-14B-Instruct-2512",
       ].includes(modelId);
     default:
       return true;
@@ -341,7 +335,7 @@ export default async (pi: any) => {
 
 async function listModels(): Promise<string> {
   try {
-    const apiKey = process.env.HESSIAN_API_KEY || HESSIAN_API_KEY;
+    const apiKey = process.env.HIP_API_KEY || process.env.HESSIAN_API_KEY || HESSIAN_API_KEY;
     if (!apiKey) {
       // Fall back to TUD models only
       const allModels = [...TUD_MODELS].sort();
@@ -420,7 +414,7 @@ function formatModelList(modelIds: string[], cached: boolean): string {
 // ---------------------------------------------------------------------------
 
 async function fetchModels(): Promise<ApiResponse> {
-  const apiKey = process.env.HESSIAN_API_KEY || HESSIAN_API_KEY;
+  const apiKey = process.env.HIP_API_KEY || process.env.HESSIAN_API_KEY || HESSIAN_API_KEY;
   if (!apiKey) {
     // Return empty data when no API key - we'll fall back to TUD models
     return { data: [] };
@@ -480,12 +474,12 @@ async function refreshHessianConfig(pi: any, forceRefresh = false) {
       $schema: "https://pi.code/config.json",
       permission: { ...PERMISSIONS },
       provider: {
-        hessian: {
+        hip: {
           npm: "@ai-sdk/openai-compatible",
-          name: "Hessian.AI",
+          name: "Hessian AI Platform (HIP)",
           options: {
             baseURL: DEFAULT_ENDPOINT,
-            apiKey: "{env:HESSIAN_API_KEY}",
+            apiKey: "{env:HIP_API_KEY}",
           },
           models: {},
         },
@@ -496,13 +490,13 @@ async function refreshHessianConfig(pi: any, forceRefresh = false) {
     for (const modelId of profileModels) {
       const metadata = getModelMetadata(modelId);
       delete (metadata as Record<string, unknown>).name;
-      pluginConfig.provider.hessian.models[modelId] = metadata as HessianModel;
+      pluginConfig.provider.hip.models[modelId] = metadata as HessianModel;
     }
 
     // Add aliases
     for (const [aliasName, aliasTarget] of Object.entries(ALIASES)) {
       if (profileModels.includes(aliasTarget)) {
-        pluginConfig.provider.hessian.models[aliasName] = {
+        pluginConfig.provider.hip.models[aliasName] = {
           name: `Alias for ${aliasTarget}`,
           category: "alias",
           limit: { context: 0, output: 0 },

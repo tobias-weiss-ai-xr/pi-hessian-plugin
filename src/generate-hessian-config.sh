@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Hessian.AI Configuration Generator for pi
+# Hessian AI Platform (HIP) Configuration Generator for pi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
@@ -27,27 +27,24 @@ log_warning() {
 # ============= HELPER FUNCTIONS =============
 get_default_model() {
   case "$1" in
-    production) echo "tud/mistral-medium-3.5-128b" ;;
-    budget)     echo "tud/ministral-3-14b-instruct" ;;
-    *)          echo "tud/qwen3.6-35b-a3b" ;;
+    production) echo "qwen3.8-27b" ;;
+    development) echo "GLM-5.3-Flash" ;;
+    budget)     echo "Ministral-3-14B-Instruct-2512" ;;
+    *)          echo "qwen3.8-27b" ;;
   esac
 }
 
 get_model_description() {
   local id="$1"
   case "$id" in
-    tud/glm-5.2-awq)               echo "GLM 5.2 AWQ INT4" ;;
-    tud/gpt-oss-120b)              echo "GPT-OSS 120B" ;;
-    tud/gemma-4-31b-it)            echo "Gemma 4 31B" ;;
-    tud/mistral-medium-3.5-128b)   echo "Mistral Medium 3.5 128B" ;;
-    tud/qwen3.6-35b-a3b)           echo "Qwen 3.6 35B-A3B" ;;
-    tud/ministral-3-14b-instruct)  echo "Ministral 3 14B" ;;
-    tud/qwen3-vl-30b-a3b)          echo "Qwen 3-VL 30B-A3B" ;;
-    mistral-7b)                    echo "Mistral 7B" ;;
-    mixtral-8x7b)                  echo "Mixtral 8x7B" ;;
-    mistral-80b)                   echo "Mistral 80B" ;;
-    llama-3-8b)                    echo "Llama 3 8B Instruct" ;;
-    llama-3-70b)                   echo "Llama 3 70B Instruct" ;;
+    qwen3.8-27b)                   echo "Qwen 3.8 27B" ;;
+    GLM-5.3-Flash)                 echo "GLM 5.3 Flash" ;;
+    Kolibri-1)                     echo "Kolibri-1" ;;
+    gemma-4-31B-it)                echo "Gemma 4 31B" ;;
+    Mistral-Medium-3.5-128B)       echo "Mistral Medium 3.5 128B" ;;
+    Ministral-3-14B-Instruct-2512) echo "Ministral 3 14B" ;;
+    occiglot-7b-eu5-instruct)      echo "Occiglot 7B EU5" ;;
+    leo-hessianai-13b-chat)        echo "LEO HessianAI 13B Chat" ;;
     *)                             echo "$id" ;;
   esac
 }
@@ -60,14 +57,14 @@ categorize_model() {
     else
       echo "tud"
     fi
-  elif [[ "$id" == *mistral* || "$id" == *mixtral* ]]; then
+  elif [[ "$id" == *mistral* || "$id" == *ministral* ]]; then
     echo "mistral"
-  elif [[ "$id" == *llama* ]]; then
-    echo "meta"
   elif [[ "$id" == *qwen* ]]; then
     echo "qwen"
   elif [[ "$id" == *gemma* ]]; then
     echo "google"
+  elif [[ "$id" == *glm* ]]; then
+    echo "qwen"
   else
     echo "general"
   fi
@@ -75,44 +72,46 @@ categorize_model() {
 
 get_context_window() {
   local id="$1"
-  if [[ "$id" == *128b* || "$id" == *120b* ]]; then echo 131072
-  elif [[ "$id" == *70b* || "$id" == *80b* ]]; then echo 32768
-  elif [[ "$id" == *35b* || "$id" == *30b* ]]; then echo 16384
-  elif [[ "$id" == *14b* ]]; then echo 8192
-  else echo 4096
+  if [[ "$id" == *kolibri* ]]; then echo 1048576
+  elif [[ "$id" == *qwen3.8-27b* ]]; then echo 1048576
+  elif [[ "$id" == *glm-5.3-flash* ]]; then echo 524288
+  elif [[ "$id" == *31b* ]]; then echo 262144
+  elif [[ "$id" == *128b* || "$id" == *14b* ]]; then echo 131072
+  elif [[ "$id" == *7b* ]]; then echo 8192
+  else echo 8192
   fi
 }
 
 get_output_window() {
   local id="$1"
-  if [[ "$id" == *128b* || "$id" == *120b* ]]; then echo 32768
-  elif [[ "$id" == *70b* || "$id" == *80b* ]]; then echo 8192
-  else echo 2048
+  if [[ "$id" == *7b* ]]; then echo 4096
+  else echo 32768
   fi
 }
 
 get_latency() {
   local id="$1"
-  if [[ "$id" == *7b* ]]; then echo "fast"
+  if [[ "$id" == *flash* || "$id" == *7b* ]]; then echo "fast"
   elif [[ "$id" == *14b* ]]; then echo "moderate"
-  elif [[ "$id" == *70b* || "$id" == *80b* || "$id" == *128b* ]]; then echo "slow"
+  elif [[ "$id" == *27b* || "$id" == *kolibri* ]]; then echo "moderate"
+  elif [[ "$id" == *128b* ]]; then echo "slow"
   else echo "moderate"
   fi
 }
 
 can_reason() {
   local id="$1"
-  [[ "$id" == *80b* || "$id" == *70b* || "$id" == *mixtral* || "$id" == *llama-3-70b* || "$id" == *llama-3-8b* ]]
+  [[ "$id" == *qwen3.8* || "$id" == *glm-5.3-flash* || "$id" == *glm-5.2-awq* || "$id" == *qwen3-vl* ]]
 }
 
 # ============= MAIN EXECUTION =============
 # Check for API key
-HESSIAN_API_KEY="${HESSIAN_API_KEY:-}"
+API_KEY="${HIP_API_KEY:-${HESSIAN_API_KEY:-}}"
 
-if [[ -z "$HESSIAN_API_KEY" ]]; then
-  log_error "HESSIAN_API_KEY environment variable is not set."
+if [[ -z "$API_KEY" ]]; then
+  log_error "HIP_API_KEY environment variable is not set."
   log_info "Please set it before running this script:"
-  log_info "  export HESSIAN_API_KEY=\"your-api-key-here\""
+  log_info "  export HIP_API_KEY=\"your-api-key-here\""
   exit 1
 fi
 
@@ -121,34 +120,35 @@ HESSIAN_PROFILE="${HESSIAN_PROFILE:-production}"
 log_info "Using profile: $HESSIAN_PROFILE"
 
 # API endpoint
-API_ENDPOINT="https://api.hessian.ai/v1"
+API_ENDPOINT="https://hip-gw.hessian.ai/v1"
 
-log_info "Fetching models from Hessian.AI..."
+log_info "Fetching models from the Hessian AI Platform..."
 FETCH_START=$(date +%s)
 
 MODELS_JSON=$(curl -s --max-time 30 "${API_ENDPOINT}/models" \
-  -H "Authorization: Bearer $HESSIAN_API_KEY" 2>/dev/null)
+  -H "Authorization: Bearer $API_KEY" 2>/dev/null)
 
 FETCH_END=$(date +%s)
 FETCH_ELAPSED=$((FETCH_END - FETCH_START))
 
 if [[ -z "$MODELS_JSON" ]] || ! echo "$MODELS_JSON" | jq -e '.data' >/dev/null 2>&1; then
-  log_error "Failed to fetch models from Hessian.AI API"
+  log_error "Failed to fetch models from the Hessian AI Platform API"
   log_error "Endpoint: $API_ENDPOINT"
   exit 1
 fi
 
 log_info "Fetched $(echo "$MODELS_JSON" | jq '.data | length') models in ${FETCH_ELAPSED}s"
 
-# TUD models (static, part of Hessian.AI)
+# TUD models (static, exact-case ids, verified live 2026-12-03)
 TUD_MODELS=(
-  "tud/glm-5.2-awq"
-  "tud/gpt-oss-120b"
-  "tud/gemma-4-31b-it"
-  "tud/mistral-medium-3.5-128b"
-  "tud/qwen3.6-35b-a3b"
-  "tud/ministral-3-14b-instruct"
-  "tud/qwen3-vl-30b-a3b"
+  "tud/GLM-5.2-AWQ-INT4"
+  "tud/gemma-4-31B-it"
+  "tud/Mistral-Medium-3.5-128B"
+  "tud/Qwen3.8-27B"
+  "tud/Ministral-3-14B-Instruct-2512"
+  "tud/qwen3-vl-30b-a3b-instruct-awq"
+  "tud/occiglot-7b-eu5-instruct"
+  "tud/leo-hessianai-13b-chat"
 )
 
 # Create pi.json
@@ -159,7 +159,7 @@ log_info "Generating configuration: $OUTPUT_FILE"
 # Use jq to construct the JSON (more reliable than string concatenation)
 jq -n \
   --arg endpoint "$API_ENDPOINT" \
-  --arg api_key_env "{env:HESSIAN_API_KEY}" \
+  --arg api_key_env "{env:HIP_API_KEY}" \
   --arg default_model "$(get_default_model "$HESSIAN_PROFILE")" \
   '{
     "$schema": "https://pi.code/config.json",
@@ -169,11 +169,11 @@ jq -n \
       "webfetch": "allow", "websearch": "allow", "question": "allow",
       "external_directory": "ask", "doom_loop": "ask"
     },
-    "model": ("hessian/" + $default_model),
+    "model": ("hip/" + $default_model),
     "provider": {
-      "hessian": {
+      "hip": {
         "npm": "@ai-sdk/openai-compatible",
-        "name": "Hessian.AI",
+        "name": "Hessian AI Platform (HIP)",
         "options": {
           "baseURL": $endpoint,
           "apiKey": $api_key_env
@@ -183,10 +183,11 @@ jq -n \
     }
   }' > "$OUTPUT_FILE.tmp"
 
-# Add models from API
-echo "$MODELS_JSON" | jq '.data[] | .id' | while read -r model_id; do
+# Add models from API; skip embeddings/rerankers/empty ids and ":Latest" alias dups
+# (each canonical id is listed alongside its "...:Latest" alias)
+echo "$MODELS_JSON" | jq -r '.data[] | .id' | sed '/^[[:space:]]*$/d' | grep -vE 'embed|reranker|all-proxy|:Latest' | while read -r model_id; do
   # Skip if already added (unlikely but possible)
-  if ! jq -e --arg id "$model_id" '.provider.hessian.models | has($id)' "$OUTPUT_FILE.tmp" >/dev/null 2>&1; then
+  if ! jq -e --arg id "$model_id" '.provider.hip.models | has($id)' "$OUTPUT_FILE.tmp" >/dev/null 2>&1; then
     description=$(get_model_description "$model_id")
     category=$(categorize_model "$model_id")
     context=$(get_context_window "$model_id")
@@ -201,7 +202,7 @@ echo "$MODELS_JSON" | jq '.data[] | .id' | while read -r model_id; do
        --argjson out "$output" \
        --arg lat "$latency" \
        --argjson reason "$can_reason" \
-       '.provider.hessian.models[$id] = {
+       '.provider.hip.models[$id] = {
          "name": $name,
          "category": $cat,
          "limit": {"context": $ctx, "output": $out},
@@ -213,7 +214,7 @@ done
 
 # Add TUD models
 for model_id in "${TUD_MODELS[@]}"; do
-  if ! jq -e --arg id "$model_id" '.provider.hessian.models | has($id)' "$OUTPUT_FILE.tmp" >/dev/null 2>&1; then
+  if ! jq -e --arg id "$model_id" '.provider.hip.models | has($id)' "$OUTPUT_FILE.tmp" >/dev/null 2>&1; then
     description=$(get_model_description "$model_id")
     category="tud"
     context=$(get_context_window "$model_id")
@@ -228,7 +229,7 @@ for model_id in "${TUD_MODELS[@]}"; do
        --argjson out "$output" \
        --arg lat "$latency" \
        --argjson reason "$can_reason" \
-       '.provider.hessian.models[$id] = {
+       '.provider.hip.models[$id] = {
          "name": $name,
          "category": $cat,
          "limit": {"context": $ctx, "output": $out},
@@ -239,9 +240,9 @@ for model_id in "${TUD_MODELS[@]}"; do
 done
 
 # Add aliases
-jq '.provider.hessian.models += {
+jq '.provider.hip.models += {
   "tud": {"name": "Best TUD model", "category": "alias", "limit": {"context": 0, "output": 0}, "metadata": {"estimated_latency": "fast"}, "alias": true},
-  "hessian": {"name": "Best Hessian.AI model", "category": "alias", "limit": {"context": 0, "output": 0}, "metadata": {"estimated_latency": "fast"}, "alias": true}
+  "hip": {"name": "Best HIP model", "category": "alias", "limit": {"context": 0, "output": 0}, "metadata": {"estimated_latency": "fast"}, "alias": true}
 }' "$OUTPUT_FILE.tmp" > "$OUTPUT_FILE.tmp.new" && mv "$OUTPUT_FILE.tmp.new" "$OUTPUT_FILE.tmp"
 
 # Finalize

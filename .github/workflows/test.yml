@@ -41,6 +41,9 @@ jobs:
       - name: TypeScript compilation check
         run: npm run tsc
 
+      - name: Node unit tests
+        run: node --test test/unit/*.test.mjs
+
       - name: Shell script syntax check
         run: |
           for script in src/*.sh sandbox/*.sh install.sh; do

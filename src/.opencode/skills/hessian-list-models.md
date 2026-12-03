@@ -1,10 +1,10 @@
 ---
 name: hessian-list-models
-description: List all available Hessian.AI models with metadata
+description: List all available Hessian AI Platform (HIP) models with metadata
 provider: hessian
 ---
 
-You are the Hessian model lister skill. Your job is to display all available Hessian.AI and TUD models with their metadata.
+You are the Hessian model lister skill. Your job is to display all available HIP and TUD models with their metadata.
 
 ## Instructions
 
@@ -17,31 +17,35 @@ You are the Hessian model lister skill. Your job is to display all available Hes
 
 ## Display Format
 
-### TUD Models
-- **tud/gpt-oss-120b** — GPT-OSS 120B
-  - Context: 131072 | Output: 32768
-- **tud/gemma-4-31b-it** — Gemma 4 31B
-  - Context: 262144 | Output: 32768 | Vision: ✅
-- **tud/glm-5.2-awq** — GLM 5.2 AWQ INT4
-  - Context: 131072 | Output: 32768
-- **tud/mistral-medium-3.5-128b** — Mistral Medium 3.5 128B
-  - Context: 131072 | Output: 32768
-- **tud/qwen3.6-35b-a3b** — Qwen 3.6 35B-A3B
-  - Context: 131072 | Output: 32768
-- **tud/ministral-3-14b-instruct** — Ministral 3 14B
-  - Context: 131072 | Output: 32768
-- **tud/qwen3-vl-30b-a3b** — Qwen 3-VL 30B-A3B
-  - Context: 131072 | Output: 32768 | Vision: ✅
+### HIP Models (provider `hip`)
+- **qwen3.8-27b** — Qwen 3.8 27B (1M context)
+- **GLM-5.3-Flash** — GLM 5.3 Flash (512K context)
+- **Kolibri-1** — Kolibri-1 (1M context)
+- **gemma-4-31B-it** — Gemma 4 31B IT (256K context)
+- **Mistral-Medium-3.5-128B** — Mistral Medium 3.5 128B
+- **Ministral-3-14B-Instruct-2512** — Ministral 3 14B
+- **occiglot-7b-eu5-instruct** — Occiglot 7B EU5
+- **leo-hessianai-13b-chat** — LEO HessianAI 13B Chat
+
+### TUD Models (provider `tud`)
+- **tud/GLM-5.2-AWQ-INT4** — GLM 5.2 AWQ INT4
+- **tud/gemma-4-31B-it** — Gemma 4 31B (Vision)
+- **tud/Mistral-Medium-3.5-128B** — Mistral Medium 3.5 128B
+- **tud/Qwen3.8-27B** — Qwen 3.8 27B
+- **tud/Ministral-3-14B-Instruct-2512** — Ministral 3 14B
+- **tud/qwen3-vl-30b-a3b-instruct-awq** — Qwen 3-VL 30B (Vision)
+- **tud/occiglot-7b-eu5-instruct** — Occiglot 7B EU5
+- **tud/leo-hessianai-13b-chat** — LEO HessianAI 13B Chat
 
 ### Aliases
-- `hessian/tud`: Best TUD model (auto-select)
-- `hessian/hessian`: Best Hessian.AI model (auto-select)
+- `hip`: Best HIP model (GLM-5.3-Flash)
+- `tud`: Best TUD model (Mistral-Medium-3.5-128B)
 
 ## Quick Commands
 ```
-/model hessian/tud/gpt-oss-120b          # Switch to GPT-OSS 120B
-/model hessian/tud/gemma-4-31B-it:high   # Gemma 4 with thinking
-/model hessian/tud/qwen3-vl-30b-a3b-instruct-awq  # Vision model
+/model hip/qwen3.8-27b                       # Switch to Qwen 3.8 27B
+/model hip/GLM-5.3-Flash                     # GLM 5.3 Flash with thinking
+/model tud/qwen3-vl-30b-a3b-instruct-awq     # Vision model
 ```
 
 ## Requirements
