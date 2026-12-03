@@ -150,7 +150,7 @@ export function getModelDescription(modelId: string): string {
     "tud/occiglot-7b-eu5-instruct": "Occiglot 7B EU5 - European multilingual model",
     "tud/leo-hessianai-13b-chat": "LEO HessianAI 13B - German-English chat model",
 
-    // Hessian AI Platform (HIP) models
+    // HIP provider (hessian.ai) models
     "qwen3.8-27b": "Qwen 3.8 27B - 1M context reasoning model",
     "GLM-5.3-Flash": "GLM 5.3 Flash - Fast reasoning model",
     "Kolibri-1": "Kolibri-1 - Aleph Alpha 1M-context model",
@@ -476,7 +476,7 @@ async function refreshHessianConfig(pi: any, forceRefresh = false) {
       provider: {
         hip: {
           npm: "@ai-sdk/openai-compatible",
-          name: "Hessian AI Platform (HIP)",
+          name: "HIP provider (hessian.ai)",
           options: {
             baseURL: DEFAULT_ENDPOINT,
             apiKey: "{env:HIP_API_KEY}",

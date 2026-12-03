@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Hessian AI Platform (HIP) Configuration Generator for pi
+# HIP provider (hessian.ai) Configuration Generator for pi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
@@ -173,7 +173,7 @@ jq -n \
     "provider": {
       "hip": {
         "npm": "@ai-sdk/openai-compatible",
-        "name": "Hessian AI Platform (HIP)",
+        "name": "HIP provider (hessian.ai)",
         "options": {
           "baseURL": $endpoint,
           "apiKey": $api_key_env

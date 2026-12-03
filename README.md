@@ -2,12 +2,12 @@
 > **⚠️ Migrated from Codeberg → GitHub**: This repository has moved permanently to [GitHub](https://github.com/tobias-weiss-ai-xr/pi-hessian-plugin). The Codeberg mirror is deprecated.
 
 
-> Hessian AI Platform (HIP, von Nextworx GmbH) + TUD / TU Darmstadt LLM Service provider for the [pi coding agent](https://pi.dev)
+> HIP provider (hessian.ai, Nextworx GmbH) + TUD / TU Darmstadt LLM Service provider for the [pi coding agent](https://pi.dev)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Pi Package](https://img.shields.io/badge/pi-package-blue)](https://pi.dev/packages)
 
-A [pi package](https://pi.dev/docs/packages) that auto-registers the **Hessian AI Platform (HIP)** and **Hessian TUD LLM Service** models as providers — no manual configuration needed.
+A [pi package](https://pi.dev/docs/packages) that auto-registers the **HIP provider (hessian.ai)** and **Hessian TUD LLM Service** models as providers — no manual configuration needed.
 
 Following the same pattern as [pi-saia-plugin](https://github.com/tobias-weiss-ai-xr/pi-saia-plugin) and [pi-memory](https://github.com/tobias-weiss-ai-xr/pi-memory): an extension registers the provider via `pi.registerProvider()`, and a skill documents usage. See the [agent-memory-research](https://github.com/tobias-weiss-ai-xr/agent-memory-research) survey [[arXiv 2512.13564](https://arxiv.org/abs/2512.13564)] for the research foundation behind our memory architecture.
 
@@ -37,7 +37,7 @@ Then reload or restart pi:
 
 ## Available Models
 
-### HIP (Hessian AI Platform) — `https://hip-gw.hessian.ai/v1` — by [Nextworx GmbH](https://www.nextworx.de)
+### HIP provider (hessian.ai) — `https://hip-gw.hessian.ai/v1` — by [Nextworx GmbH](https://www.nextworx.de)
 
 | Model ID | Name | Context | Reasoning |
 |----------|------|---------|-----------|

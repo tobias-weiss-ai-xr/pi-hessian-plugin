@@ -53,7 +53,7 @@ done
 if ! jq -e ".provider.hip" "$CONFIG_FILE" >/dev/null 2>&1; then
   fail "Missing provider.hip configuration"
 fi
-pass "Hessian AI Platform (HIP) provider configured"
+pass "HIP provider (hessian.ai) provider configured"
 
 # Check hip provider fields
 HIP_FIELDS=("npm" "name" "options" "models")

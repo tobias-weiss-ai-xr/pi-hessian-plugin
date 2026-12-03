@@ -48,7 +48,7 @@ setup_wizard() {
 
   # Step 1: API Key
   while [[ -z "${API_KEY:-}" ]]; do
-    log_question "Enter your Hessian AI Platform (HIP) API key (or press Enter to set later):"
+    log_question "Enter your HIP provider (hessian.ai) API key (or press Enter to set later):"
     read -r -s API_KEY
     echo ""
     if [[ -z "$API_KEY" ]]; then
@@ -79,7 +79,7 @@ setup_wizard() {
   log_info "Selected profile: $PROFILE"
 
   # Step 3: API URL
-  log_question "Enter Hessian AI Platform (HIP) API URL [https://hip-gw.hessian.ai/v1]:"
+  log_question "Enter HIP provider (hessian.ai) API URL [https://hip-gw.hessian.ai/v1]:"
   read -r API_URL
   API_URL="${API_URL:-https://hip-gw.hessian.ai/v1}"
   log_info "API URL: $API_URL"

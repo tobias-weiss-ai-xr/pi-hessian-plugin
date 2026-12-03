@@ -1,8 +1,8 @@
 ---
-description: Hessian AI Platform (HIP) and TUD (TU Darmstadt) models available via this plugin.
+description: HIP provider (hessian.ai) and TUD (TU Darmstadt) models available via this plugin.
 ---
 
-# Hessian AI Platform (HIP) & TUD LLM Service Models
+# HIP provider (hessian.ai) & TUD LLM Service Models
 
 This plugin registers the `hip` provider (Hessian AI Platform, `https://hip-gw.hessian.ai/v1`)
 and the `tud` provider (TU Darmstadt LLM service, `https://llm-service.ai.tu-darmstadt.de/v1`).

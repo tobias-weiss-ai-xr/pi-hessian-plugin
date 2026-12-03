@@ -1,7 +1,7 @@
 /**
  * pi-hessian-plugin: Hessian.AI provider registration.
  *
- * Registers the Hessian AI Platform (HIP) and TUD providers.
+ * Registers the HIP provider (hessian.ai) and TUD providers.
  *
  * Install: pi install /path/to/pi-hessian-plugin
  * Reload:  /reload
@@ -93,7 +93,7 @@ const TUD_MODELS: ProviderModelConfig[] = [
   },
 ];
 
-// Hessian AI Platform (HIP) models
+// HIP provider (hessian.ai) models
 // Verified live 2026-12-03 against GET https://hip-gw.hessian.ai/v1/models
 // (requires Authorization: Bearer $HIP_API_KEY — 401 keyless) plus 1-token
 // chat completions per id. The gateway accepts bare ids, namespace-prefixed
@@ -190,9 +190,9 @@ export default function (pi: ExtensionAPI) {
     models: TUD_MODELS,
   });
 
-  // Register Hessian AI Platform (HIP) provider
+  // Register HIP provider (hessian.ai) provider
   pi.registerProvider("hip", {
-    name: "Hessian AI Platform (HIP)",
+    name: "HIP provider (hessian.ai)",
     baseUrl: "https://hip-gw.hessian.ai/v1",
     apiKey: "$HIP_API_KEY",
     api: "openai-completions",

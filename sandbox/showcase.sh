@@ -55,7 +55,7 @@ Examples:
   $0 -m qwen3.8-27b story
 
 Note:
-  - With HIP_API_KEY set, pi will use real Hessian AI Platform (HIP) models
+  - With HIP_API_KEY set, pi will use real HIP provider (hessian.ai) models
   - Without API key, built-in content is used for some commands
 "
 

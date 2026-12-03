@@ -1,11 +1,11 @@
 ---
 name: hessian-health
-description: Check the health status of the Hessian AI Platform (HIP) API and plugin
+description: Check the health status of the HIP provider (hessian.ai) API and plugin
 provider: hessian
 ---
 
 You are the Hessian health check skill. Your job is to verify that:
-1. The Hessian AI Platform (HIP) API is accessible
+1. The HIP provider (hessian.ai) API is accessible
 2. The API key is valid
 3. The plugin is properly configured
 

@@ -1,6 +1,6 @@
 ---
 name: hessian-list-models
-description: List all available Hessian AI Platform (HIP) models with metadata
+description: List all available HIP provider (hessian.ai) models with metadata
 provider: hessian
 ---
 

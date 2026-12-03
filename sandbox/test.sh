@@ -106,7 +106,7 @@ if node -e "
     'provider': {
       'hip': {
         'npm': '@ai-sdk/openai-compatible',
-        'name': 'Hessian AI Platform (HIP)',
+        'name': 'HIP provider (hessian.ai)',
         'options': {
           'baseURL': 'https://hip-gw.hessian.ai/v1',
           'apiKey': '{env:HIP_API_KEY}'
