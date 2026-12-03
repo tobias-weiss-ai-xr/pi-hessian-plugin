@@ -2,7 +2,7 @@
 > **⚠️ Migrated from Codeberg → GitHub**: This repository has moved permanently to [GitHub](https://github.com/tobias-weiss-ai-xr/pi-hessian-plugin). The Codeberg mirror is deprecated.
 
 
-> Hessian AI Platform (HIP) + TUD / TU Darmstadt LLM Service provider for the [pi coding agent](https://pi.dev)
+> Hessian AI Platform (HIP, von Nextworx GmbH) + TUD / TU Darmstadt LLM Service provider for the [pi coding agent](https://pi.dev)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Pi Package](https://img.shields.io/badge/pi-package-blue)](https://pi.dev/packages)
@@ -37,7 +37,7 @@ Then reload or restart pi:
 
 ## Available Models
 
-### HIP (Hessian AI Platform) — `https://hip-gw.hessian.ai/v1`
+### HIP (Hessian AI Platform) — `https://hip-gw.hessian.ai/v1` — by [Nextworx GmbH](https://www.nextworx.de)
 
 | Model ID | Name | Context | Reasoning |
 |----------|------|---------|-----------|
