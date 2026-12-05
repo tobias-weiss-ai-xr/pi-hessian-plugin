@@ -1,12 +1,12 @@
 {
   "name": "pi-hessian-plugin",
   "version": "1.0.0",
-  "description": "Pi package for Hessian (TUD/TU Darmstadt) LLM provider — GPT-OSS, Gemma 4, GLM, Mistral, Qwen, Ministral. Auto-registers provider, models, and usage skill.",
+  "description": "Pi package for the HIP provider (hessian.ai, Nextworx GmbH) — Qwen 3.8, GLM 5.3 Flash, Kolibri-1, Gemma 4, Mistral, Ministral, Occiglot, LEO. Auto-registers provider, models, and usage skill.",
   "keywords": [
     "pi-package",
     "hessian",
-    "tud",
-    "tu-darmstadt",
+    "hip",
+    "hessian.ai",
     "llm",
     "provider"
   ],

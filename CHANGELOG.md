@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- **TUD provider removed** — the `tud` provider registration and its 8 model entries are gone. `https://llm-service.ai.tu-darmstadt.de` was decommissioned upstream (401) on 2026-12-03; the HIP provider on `hip-gw.hessian.ai` is now the only registered provider.
+- TUD references purged from README, usage skill, and package manifest.
+
 ### Fixed
 - **tsconfig.json**: `moduleResolution: "node"` removed in TS 7 — changed to `"bundler"`
 - **TypeScript**: `extensions/index.ts` now included in type-checking; added missing `cost` field and `ProviderModelConfig` annotation to models
