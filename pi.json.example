@@ -1,6 +1,8 @@
 {
   "$schema": "https://pi.code/config.json",
-  "plugin": ["hessian"],
+  "plugin": [
+    "hessian"
+  ],
   "model": "hip/GLM-5.3-Flash",
   "permission": {
     "bash": "allow",
@@ -29,51 +31,69 @@
       "models": {
         "qwen3.8-27b": {
           "name": "Qwen 3.8 27B (HIP)",
-          "options": { "enable-tools": true, "enable-auto-tool-choice": true, "tool-call-parser": "openai" },
-          "limit": { "context": 1048576, "output": 32768 }
+          "options": {
+            "enable-tools": true,
+            "enable-auto-tool-choice": true,
+            "tool-call-parser": "openai"
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
         },
         "GLM-5.3-Flash": {
           "name": "GLM 5.3 Flash (HIP)",
-          "options": { "enable-tools": true, "enable-auto-tool-choice": true, "tool-call-parser": "openai" },
-          "limit": { "context": 524288, "output": 32768 }
+          "options": {
+            "enable-tools": true,
+            "enable-auto-tool-choice": true,
+            "tool-call-parser": "openai"
+          },
+          "limit": {
+            "context": 524288,
+            "output": 32768
+          }
         },
         "Kolibri-1": {
           "name": "Kolibri-1 (HIP)",
-          "limit": { "context": 1048576, "output": 32768 }
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
         },
         "gemma-4-31B-it": {
           "name": "Gemma 4 31B IT (HIP)",
-          "limit": { "context": 262144, "output": 32768 }
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
         },
         "Mistral-Medium-3.5-128B": {
           "name": "Mistral Medium 3.5 128B (HIP)",
-          "limit": { "context": 131072, "output": 32768 }
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
         },
         "Ministral-3-14B-Instruct-2512": {
           "name": "Ministral 3 14B Instruct (HIP)",
-          "limit": { "context": 131072, "output": 32768 }
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
         },
         "occiglot-7b-eu5-instruct": {
           "name": "Occiglot 7B EU5 Instruct (HIP)",
-          "limit": { "context": 8192, "output": 4096 }
+          "limit": {
+            "context": 8192,
+            "output": 4096
+          }
         },
         "leo-hessianai-13b-chat": {
           "name": "LEO HessianAI 13B Chat (HIP)",
-          "limit": { "context": 8192, "output": 4096 }
-        }
-      }
-    },
-    "tud": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Hessian TUD LLM Service",
-      "options": {
-        "baseURL": "https://llm-service.ai.tu-darmstadt.de/v1",
-        "apiKey": "{env:TUD_API_KEY}"
-      },
-      "models": {
-        "Mistral-Medium-3.5-128B": {
-          "name": "Mistral Medium 3.5 128B (TUD)",
-          "limit": { "context": 131072, "output": 32768 }
+          "limit": {
+            "context": 8192,
+            "output": 4096
+          }
         }
       }
     }
